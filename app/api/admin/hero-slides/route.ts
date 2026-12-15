@@ -2,7 +2,8 @@ import { NextResponse } from "next/server"
 import { sql } from "@/lib/db"
 import { isAuthed } from "@/lib/auth"
 import { revalidatePublicMedia } from "@/lib/revalidate"
-import { listAdminHeroSlides, toAdminHeroSlide, type HeroSlideRow } from "@/lib/hero-slides-admin"
+import { galleryMediaForHero, listAdminHeroSlides, toAdminHeroSlide, type HeroSlideRow } from "@/lib/hero-slides-admin"
+import { ensureHeroSchema } from "@/lib/hero-slides"
 
 export const dynamic = "force-dynamic"
 
@@ -23,23 +24,42 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json().catch(() => ({}))
-  const publicId = typeof body.public_id === "string" ? body.public_id : ""
-  const url = typeof body.url === "string" ? body.url : ""
+  await ensureHeroSchema()
+
+  // Either a fresh upload (public_id + url) or an existing gallery photo/video (media_id).
+  let publicId = typeof body.public_id === "string" ? body.public_id : ""
+  let url = typeof body.url === "string" ? body.url : ""
+  let mediaType = "image"
+  let posterUrl: string | null = null
+  let sourceMediaId: string | null = null
+  let altCs = typeof body.alt_cs === "string" ? body.alt_cs : ""
+  let altEn = typeof body.alt_en === "string" ? body.alt_en : ""
+  if (typeof body.media_id === "string" && body.media_id) {
+    const media = await galleryMediaForHero(body.media_id)
+    if (!media) return NextResponse.json({ error: "Gallery item not found" }, { status: 404 })
+    ;({ publicId, url, mediaType, posterUrl } = media)
+    sourceMediaId = media.mediaId
+    altCs = altCs || media.title
+    altEn = altEn || media.title
+  }
   if (!publicId || !url) {
-    return NextResponse.json({ error: "public_id and url are required" }, { status: 400 })
+    return NextResponse.json({ error: "public_id and url, or media_id, are required" }, { status: 400 })
   }
 
   try {
     const rows = (await sql`
-      INSERT INTO hero_slides (cloudinary_public_id, image_url, sort_order, alt_cs, alt_en)
+      INSERT INTO hero_slides (cloudinary_public_id, image_url, sort_order, alt_cs, alt_en, media_type, poster_url, source_media_id)
       VALUES (
         ${publicId},
         ${url},
         (SELECT COALESCE(MAX(sort_order), -1) + 1 FROM hero_slides),
-        ${typeof body.alt_cs === "string" ? body.alt_cs : ""},
-        ${typeof body.alt_en === "string" ? body.alt_en : ""}
+        ${altCs},
+        ${altEn},
+        ${mediaType},
+        ${posterUrl},
+        ${sourceMediaId}
       )
-      RETURNING id, cloudinary_public_id, image_url, sort_order, object_position, alt_cs, alt_en, is_active
+      RETURNING id, cloudinary_public_id, image_url, sort_order, object_position, alt_cs, alt_en, is_active, media_type, poster_url
     `) as unknown as HeroSlideRow[]
 
     revalidatePublicMedia()

@@ -15,7 +15,7 @@ export type HeroVideo = { id: string; src: string; poster: string | null }
 
 type StageItem =
   | { kind: "image"; id: string; src: string; alt: string; position: string }
-  | { kind: "video"; id: string; src: string; poster: string | null }
+  | { kind: "video"; id: string; src: string; poster: string | null; position?: string }
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -53,20 +53,25 @@ function srcSet(src: string) {
  * Full-screen hero whose photos and videos change in turn. Landscape media fill the screen;
  * portrait media stay whole, set over a blurred, enlarged copy of themselves (full width on phones).
  */
-export function HeroStage({ slides, videos }: { slides: HeroSlide[]; videos: HeroVideo[] }) {
+export function HeroStage({ slides, videos = [] }: { slides: HeroSlide[]; videos?: HeroVideo[] }) {
   const { lang } = useLanguage()
   const c = COPY[lang]
 
   const items = useMemo<StageItem[]>(() => {
-    const list: StageItem[] = slides.map((s) => ({
-      kind: "image",
-      id: s.id,
-      src: s.src,
-      alt: (lang === "en" ? s.altEn || s.altCs : s.altCs || s.altEn) || "",
-      position: s.objectPosition,
-    }))
-    // Videos from the Video gallery join the rotation as every third item.
-    videos.slice(0, 2).forEach((v, i) => list.splice(Math.min(list.length, 1 + i * 3), 0, { kind: "video", ...v }))
+    // Photos and videos come from the admin's hero list, in its order.
+    const list: StageItem[] = slides.map((s) =>
+      s.kind === "video"
+        ? { kind: "video", id: s.id, src: s.src, poster: s.poster ?? null, position: s.objectPosition }
+        : {
+            kind: "image",
+            id: s.id,
+            src: s.src,
+            alt: (lang === "en" ? s.altEn || s.altCs : s.altCs || s.altEn) || "",
+            position: s.objectPosition,
+          },
+    )
+    // Optional extra videos passed in by the page.
+    videos.forEach((v) => list.push({ kind: "video", ...v }))
     return list
   }, [slides, videos, lang])
 
@@ -202,6 +207,7 @@ export function HeroStage({ slides, videos }: { slides: HeroSlide[]; videos: Her
                     playsInline
                     preload={i < 3 ? "auto" : "metadata"}
                     onLoadedMetadata={(e) => markSize(item.id, e.currentTarget.videoWidth, e.currentTarget.videoHeight)}
+                    style={{ objectPosition: item.position }}
                     className={
                       isPortrait === false
                         ? "absolute inset-0 h-full w-full object-cover"

@@ -39,6 +39,19 @@ export function HeroSlideImages({ slides, index, lang }: SlideImagesProps) {
               isActive ? "opacity-100" : "opacity-0"
             }`}
           >
+            {slide.kind === "video" ? (
+              <video
+                src={slide.src}
+                poster={slide.poster ?? undefined}
+                muted
+                loop
+                playsInline
+                autoPlay={isActive}
+                preload="metadata"
+                className="h-full w-full object-cover"
+                style={{ objectPosition: slide.objectPosition }}
+              />
+            ) : (
             <CloudImage
               src={slide.src}
               alt={alt}
@@ -49,6 +62,7 @@ export function HeroSlideImages({ slides, index, lang }: SlideImagesProps) {
               className="object-cover"
               style={{ objectPosition: slide.objectPosition }}
             />
+            )}
           </div>
         )
       })}

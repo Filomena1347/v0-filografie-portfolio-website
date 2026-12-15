@@ -6,6 +6,9 @@ export type HeroSlide = {
   objectPosition: string
   altCs: string
   altEn: string
+  /** "video" slides play a muted loop; older rows default to "image". */
+  kind?: "image" | "video"
+  poster?: string | null
 }
 
 type HeroSlideRow = {
@@ -15,35 +18,64 @@ type HeroSlideRow = {
   object_position: string | null
   alt_cs: string | null
   alt_en: string | null
+  media_type: string | null
+  poster_url: string | null
 }
 
 const CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || process.env.CLOUDINARY_CLOUD_NAME
 
-export function heroSlideSrc(publicId: string, imageUrl: string) {
+let heroSchemaReady: Promise<void> | null = null
+
+/** Adds the columns that let a hero slide be a video picked from the galleries (safe to run repeatedly). */
+export function ensureHeroSchema() {
+  if (!heroSchemaReady) {
+    heroSchemaReady = (async () => {
+      await sql`ALTER TABLE hero_slides ADD COLUMN IF NOT EXISTS media_type text NOT NULL DEFAULT 'image'`
+      await sql`ALTER TABLE hero_slides ADD COLUMN IF NOT EXISTS poster_url text`
+      await sql`ALTER TABLE hero_slides ADD COLUMN IF NOT EXISTS source_media_id uuid`
+    })().catch((err) => {
+      heroSchemaReady = null
+      throw err
+    })
+  }
+  return heroSchemaReady
+}
+
+export function heroSlideSrc(publicId: string, imageUrl: string, kind: string | null = "image") {
+  if (kind === "video") return imageUrl
   if (!CLOUD_NAME || !publicId) return imageUrl
   return `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/f_auto,q_auto,w_800/${publicId}`
 }
 
-function slideSrc(row: HeroSlideRow) {
-  return heroSlideSrc(row.cloudinary_public_id, row.image_url)
+/** A still frame for a Cloudinary video, used when the gallery item has no stored thumbnail. */
+export function videoPosterUrl(publicId: string, fallback: string | null = null) {
+  if (fallback) return fallback
+  if (!CLOUD_NAME || !publicId) return null
+  return `https://res.cloudinary.com/${CLOUD_NAME}/video/upload/so_1,w_800,f_jpg/${publicId}.jpg`
 }
 
 export async function getHeroSlides(): Promise<HeroSlide[]> {
   try {
+    await ensureHeroSchema()
     const rows = (await sql`
-      SELECT id, cloudinary_public_id, image_url, object_position, alt_cs, alt_en
+      SELECT id, cloudinary_public_id, image_url, object_position, alt_cs, alt_en, media_type, poster_url
       FROM hero_slides
       WHERE is_active = true
       ORDER BY sort_order ASC, created_at ASC
     `) as unknown as HeroSlideRow[]
 
-    return rows.map((row) => ({
-      id: row.id,
-      src: slideSrc(row),
-      objectPosition: row.object_position || "center center",
-      altCs: row.alt_cs ?? "",
-      altEn: row.alt_en ?? "",
-    }))
+    return rows.map((row) => {
+      const kind = row.media_type === "video" ? "video" : "image"
+      return {
+        id: row.id,
+        src: heroSlideSrc(row.cloudinary_public_id, row.image_url, kind),
+        objectPosition: row.object_position || "center center",
+        altCs: row.alt_cs ?? "",
+        altEn: row.alt_en ?? "",
+        kind,
+        poster: kind === "video" ? videoPosterUrl(row.cloudinary_public_id, row.poster_url) : null,
+      }
+    })
   } catch (error) {
     console.log("[v0] getHeroSlides error:", (error as Error).message)
     return []

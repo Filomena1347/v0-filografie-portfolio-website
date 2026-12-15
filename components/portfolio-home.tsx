@@ -1,5 +1,5 @@
 import { Navbar } from "@/components/navbar"
-import { HeroStage, type HeroVideo } from "@/components/noir/hero-stage"
+import { HeroStage } from "@/components/noir/hero-stage"
 import { WorkSection } from "@/components/noir/work-section"
 import { Moment } from "@/components/noir/moment"
 import { Services } from "@/components/noir/services"
@@ -10,7 +10,7 @@ import { SmoothScroll } from "@/components/noir/smooth-scroll"
 import { CategoryMarquee } from "@/components/noir/category-marquee"
 import { sql, ensureSchema } from "@/lib/db"
 import { getHeroSlides } from "@/lib/hero-slides"
-import { CATEGORY_KEYS, groupGalleries, sortForDevice } from "@/lib/media"
+import { CATEGORY_KEYS, groupGalleries } from "@/lib/media"
 import type { CategoryKey, MediaItem, MediaSection } from "@/lib/media"
 
 async function getSection(section: MediaSection): Promise<MediaItem[]> {
@@ -46,16 +46,10 @@ export async function PortfolioHome() {
   }
   const galleries = groupGalleries([...gallery, ...photos, ...videos, ...content])
 
-  // Vertical videos from the Video gallery also play in the hero rotation (first two, in admin order).
-  const heroVideos: HeroVideo[] = sortForDevice(galleries.video ?? [], "desktop")
-    .filter((v) => v.type === "video" && v.url && !(v.width && v.height && v.width > v.height))
-    .slice(0, 2)
-    .map((v) => ({ id: `video-${v.id}`, src: v.url, poster: v.thumbnail_url }))
-
   return (
     <main className="min-h-screen bg-background">
       <Navbar />
-      <HeroStage slides={heroSlides} videos={heroVideos} />
+      <HeroStage slides={heroSlides} />
       <WorkSection galleries={galleries} />
       <Moment />
       <CategoryMarquee />

@@ -3,8 +3,10 @@
 import { useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import useSWR from "swr"
-import { Crop, GripVertical, ImagePlus, Replace, Trash2, Upload } from "lucide-react"
+import { Crop, GripVertical, Images, Play, Replace, Trash2, Upload } from "lucide-react"
 import { HeroCropEditor } from "@/components/admin/hero-crop-editor"
+import { GalleryPicker } from "@/components/admin/gallery-picker"
+import type { MediaItem } from "@/lib/media"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -84,6 +86,8 @@ export function HeroSlidesManager() {
   const [deleteTarget, setDeleteTarget] = useState<AdminHeroSlide | null>(null)
   const [dragEnabledId, setDragEnabledId] = useState<string | null>(null)
   const [cropTarget, setCropTarget] = useState<AdminHeroSlide | null>(null)
+  // null = closed, "new" = add a slide, otherwise the id of the slide being changed.
+  const [pickerFor, setPickerFor] = useState<string | null>(null)
 
   const addInputRef = useRef<HTMLInputElement>(null)
   const replaceInputRef = useRef<HTMLInputElement>(null)
@@ -138,6 +142,26 @@ export function HeroSlidesManager() {
       handleFailure(err)
     } finally {
       setUpload(null)
+    }
+  }
+
+  async function pickFromGallery(item: MediaItem) {
+    const target = pickerFor
+    if (!target) return
+    setError("")
+    try {
+      if (target === "new") {
+        const { slide } = await requestJson(SLIDES_URL, {
+          method: "POST",
+          body: JSON.stringify({ media_id: item.id }),
+        })
+        await mutate((prev) => [...(prev ?? []), slide], { revalidate: false })
+      } else {
+        await patchSlide(target, { media_id: item.id })
+      }
+      setPickerFor(null)
+    } catch (err) {
+      handleFailure(err)
     }
   }
 
@@ -252,22 +276,31 @@ export function HeroSlidesManager() {
       <div className="mb-6 flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <h2 id="hero-slides-heading" className="font-serif text-xl text-foreground">
-            Hero fotky
+            Úvod: fotky a videa
           </h2>
           <span className="text-xs text-foreground/50">
             Aktivní: {activeCount} z {slides.length}
           </span>
         </div>
         <p className="text-xs text-foreground/50">
-          Fotky z mobilního hera na úvodní stránce. Přetažením za úchyt změníte pořadí, uloží se hned po puštění.
-          Neaktivní fotka se na webu nezobrazí, ale zůstane tady.
+          Fotky a videa, která se střídají v úvodu stránky. Vyberte je z galerií, nebo nahrajte novou fotku. Přetažením za
+          úchyt změníte pořadí, uloží se hned po puštění. Neaktivní položka se na webu nezobrazí, ale zůstane tady.
         </p>
-        <div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setPickerFor("new")}
+            disabled={upload !== null}
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+          >
+            <Images className="h-4 w-4" />
+            Vybrat z galerie
+          </button>
           <button
             type="button"
             onClick={() => addInputRef.current?.click()}
             disabled={upload !== null}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-2.5 text-sm text-foreground transition-colors hover:border-primary disabled:opacity-60"
           >
             <Upload className="h-4 w-4" />
             {uploadingNew ? `Nahrávám… ${upload.percent}%` : "Nahrát novou hero fotku"}
@@ -284,7 +317,7 @@ export function HeroSlidesManager() {
         <p className="py-10 text-center text-foreground/50">Loading…</p>
       ) : slides.length === 0 ? (
         <p className="rounded-lg border border-dashed border-border py-10 text-center text-foreground/50">
-          Zatím žádné hero fotky. Nahrajte první.
+          Zatím tu nic není. Vyberte první fotku nebo video z galerie.
         </p>
       ) : (
         <ul className="flex flex-col gap-3">
@@ -325,6 +358,11 @@ export function HeroSlidesManager() {
                       style={{ objectPosition: slide.objectPosition }}
                       draggable={false}
                     />
+                    {slide.mediaType === "video" && (
+                      <span className="absolute bottom-1 left-1 inline-flex items-center gap-1 rounded-full bg-background/90 px-1.5 py-0.5 text-[10px] text-foreground">
+                        <Play className="size-2.5 fill-current" /> Video
+                      </span>
+                    )}
                     <span className="absolute left-1 top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-background/90 px-1.5 text-xs font-medium text-foreground">
                       {index + 1}
                     </span>
@@ -369,13 +407,23 @@ export function HeroSlidesManager() {
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
+                      onClick={() => setPickerFor(slide.id)}
+                      disabled={upload !== null}
+                      title="Změnit z galerie"
+                      aria-label="Změnit z galerie"
+                      className="rounded p-2 text-foreground/60 transition-colors hover:bg-muted hover:text-primary disabled:opacity-40"
+                    >
+                      <Images className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => {
                         replacingId.current = slide.id
                         replaceInputRef.current?.click()
                       }}
                       disabled={upload !== null}
-                      title="Nahradit fotku"
-                      aria-label="Nahradit fotku"
+                      title="Nahradit nahráním nové fotky"
+                      aria-label="Nahradit nahráním nové fotky"
                       className="rounded p-2 text-foreground/60 transition-colors hover:bg-muted hover:text-primary disabled:opacity-40"
                     >
                       <Replace className="h-4 w-4" />
@@ -398,6 +446,13 @@ export function HeroSlidesManager() {
       )}
 
       <HeroCropEditor slide={cropTarget} onClose={() => setCropTarget(null)} onSave={saveCrop} />
+
+      <GalleryPicker
+        open={pickerFor !== null}
+        title={pickerFor === "new" ? "Přidat do úvodu z galerie" : "Změnit z galerie"}
+        onClose={() => setPickerFor(null)}
+        onPick={pickFromGallery}
+      />
 
       <AlertDialog open={deleteTarget !== null} onOpenChange={(open) => !open && setDeleteTarget(null)}>
         <AlertDialogContent>

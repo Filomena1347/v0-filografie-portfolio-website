@@ -3,7 +3,8 @@ import { NextResponse } from "next/server"
 import { sql } from "@/lib/db"
 import { isAuthed } from "@/lib/auth"
 import { revalidatePublicMedia } from "@/lib/revalidate"
-import { toAdminHeroSlide, type HeroSlideRow } from "@/lib/hero-slides-admin"
+import { galleryMediaForHero, toAdminHeroSlide, type HeroSlideRow } from "@/lib/hero-slides-admin"
+import { ensureHeroSchema } from "@/lib/hero-slides"
 
 export const dynamic = "force-dynamic"
 
@@ -17,8 +18,9 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   const body = await request.json().catch(() => ({}))
 
   try {
+    await ensureHeroSchema()
     const existing = (await sql`
-      SELECT id, cloudinary_public_id, image_url, sort_order, object_position, alt_cs, alt_en, is_active
+      SELECT id, cloudinary_public_id, image_url, sort_order, object_position, alt_cs, alt_en, is_active, media_type, poster_url
       FROM hero_slides WHERE id = ${id}
     `) as unknown as HeroSlideRow[]
     if (existing.length === 0) {
@@ -30,8 +32,19 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     const altCs = typeof body.alt_cs === "string" ? body.alt_cs : current.alt_cs
     const altEn = typeof body.alt_en === "string" ? body.alt_en : current.alt_en
     const replacing = typeof body.public_id === "string" && typeof body.url === "string" && body.public_id && body.url
-    const publicId = replacing ? body.public_id : current.cloudinary_public_id
-    const imageUrl = replacing ? body.url : current.image_url
+    let publicId = replacing ? body.public_id : current.cloudinary_public_id
+    let imageUrl = replacing ? body.url : current.image_url
+    // A fresh upload is always a photo; a gallery pick can be a photo or a video.
+    let mediaType = replacing ? "image" : current.media_type || "image"
+    let posterUrl = replacing ? null : current.poster_url
+    if (typeof body.media_id === "string" && body.media_id) {
+      const media = await galleryMediaForHero(body.media_id)
+      if (!media) return NextResponse.json({ error: "Gallery item not found" }, { status: 404 })
+      publicId = media.publicId
+      imageUrl = media.url
+      mediaType = media.mediaType
+      posterUrl = media.posterUrl
+    }
 
     let objectPosition = current.object_position
     if (body.object_position !== undefined) {
@@ -49,9 +62,11 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
           alt_en = ${altEn},
           cloudinary_public_id = ${publicId},
           image_url = ${imageUrl},
+          media_type = ${mediaType},
+          poster_url = ${posterUrl},
           object_position = ${objectPosition}
       WHERE id = ${id}
-      RETURNING id, cloudinary_public_id, image_url, sort_order, object_position, alt_cs, alt_en, is_active
+      RETURNING id, cloudinary_public_id, image_url, sort_order, object_position, alt_cs, alt_en, is_active, media_type, poster_url
     `) as unknown as HeroSlideRow[]
 
     revalidatePublicMedia()

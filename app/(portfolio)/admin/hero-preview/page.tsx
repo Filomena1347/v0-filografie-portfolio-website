@@ -26,7 +26,9 @@ export default async function HeroPreviewPage({
   const visible = (await listAdminHeroSlides()).filter((s) => s.isActive || s.id === slideId)
   const slides: HeroSlide[] = visible.map((s) => ({
     id: s.id,
-    src: heroSlideSrc(s.publicId, s.imageUrl),
+    src: heroSlideSrc(s.publicId, s.imageUrl, s.mediaType),
+    kind: s.mediaType,
+    poster: s.mediaType === "video" ? s.thumbUrl : null,
     objectPosition: s.objectPosition,
     altCs: s.altCs,
     altEn: s.altEn,

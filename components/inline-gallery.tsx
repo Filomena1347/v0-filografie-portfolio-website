@@ -6,9 +6,9 @@ import { CloudImage } from "@/components/cloud-image"
 import { JustifiedGrid, useItemRatios } from "@/components/justified-grid"
 import type { MediaItem } from "@/lib/media"
 
-const GALLERY_SIZES = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+const GALLERY_SIZES = "(max-width: 1024px) 50vw, 33vw"
 // A wide tile spans two of the five desktop columns.
-const WIDE_GALLERY_SIZES = "(max-width: 640px) 100vw, 66vw"
+const WIDE_GALLERY_SIZES = "(max-width: 1024px) 50vw, 66vw"
 
 type InlineGalleryProps = {
   items: MediaItem[]
@@ -65,8 +65,8 @@ export const MASONRY_GAP = 14
 
 function columnCountFor(viewportWidth: number) {
   if (viewportWidth >= 1024) return 3
-  if (viewportWidth >= 640) return 2
-  return 1
+  // Phones and tablets keep the original two-column masonry.
+  return 2
 }
 
 export function itemRatio(item: MediaItem) {
