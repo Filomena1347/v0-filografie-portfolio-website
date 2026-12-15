@@ -6,9 +6,9 @@ import { CloudImage } from "@/components/cloud-image"
 import { JustifiedGrid, useItemRatios } from "@/components/justified-grid"
 import type { MediaItem } from "@/lib/media"
 
-const GALLERY_SIZES = "(max-width: 768px) 50vw, 20vw"
+const GALLERY_SIZES = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
 // A wide tile spans two of the five desktop columns.
-const WIDE_GALLERY_SIZES = "(max-width: 768px) 50vw, 40vw"
+const WIDE_GALLERY_SIZES = "(max-width: 640px) 100vw, 66vw"
 
 type InlineGalleryProps = {
   items: MediaItem[]
@@ -61,12 +61,12 @@ function GalleryImage({
 }
 
 // Photos touch each other like on the reference collage. Raise this to add a gap (in px).
-export const MASONRY_GAP = 0
+export const MASONRY_GAP = 14
 
 function columnCountFor(viewportWidth: number) {
-  if (viewportWidth >= 1024) return 5
-  if (viewportWidth >= 768) return 3
-  return 2
+  if (viewportWidth >= 1024) return 3
+  if (viewportWidth >= 640) return 2
+  return 1
 }
 
 export function itemRatio(item: MediaItem) {
@@ -77,7 +77,7 @@ export function itemRatio(item: MediaItem) {
 /** Height of one implicit grid row; tiles span as many rows as their photo needs. */
 export const GRID_ROW_UNIT = 4
 
-/** Wide photos need room for two columns; on phones (2 columns) every photo stays 1 column. */
+/** Wide photos need room for two columns; on phones and tablets every photo stays 1 column. */
 const MIN_COLUMNS_FOR_WIDE = 3
 
 /** Portrait photos marked wide are cropped to this ratio instead of becoming very tall. */
@@ -205,7 +205,7 @@ function RevealFigure({
   return (
     <figure
       ref={ref}
-      className={`group relative min-w-0 overflow-hidden bg-muted transition-[opacity,transform] duration-500 ease-out ${
+      className={`group relative min-w-0 overflow-hidden rounded-[4px] bg-muted transition-[opacity,transform] duration-500 ease-out ${
         visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
       }`}
       style={{
@@ -249,13 +249,16 @@ export function InlineGallery({ items, emptyLabel, animationKey, layout = "justi
       ) : layout === "masonry" ? (
         <MasonryGrid items={items} />
       ) : (
+        // Each tile is padded 7px, so the row is pulled out by 7px to line up with the page edges.
+        <div className="-mx-[7px]">
         <JustifiedGrid
           items={items}
           getKey={(item) => item.id}
           getRatio={getRatio}
           portraitScale={4 / 3}
           renderItem={(item, _index, boxStyle) => (
-            <div key={item.id} className="relative min-w-0 overflow-hidden bg-muted" style={boxStyle}>
+            <div key={item.id} className="relative min-w-0 p-[7px]" style={boxStyle}>
+              <div className="relative h-full w-full overflow-hidden rounded-[4px] bg-muted">
               {item.type === "video" ? (
                 <AutoplayVideo
                   src={item.url}
@@ -266,9 +269,11 @@ export function InlineGallery({ items, emptyLabel, animationKey, layout = "justi
               ) : (
                 <GalleryImage item={item} onSize={reportSize} />
               )}
+              </div>
             </div>
           )}
         />
+        </div>
       )}
     </div>
   )
