@@ -1,10 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import { Mail, Phone } from "lucide-react"
 import { useLanguage } from "@/context/language-context"
-import { InstagramIcon, WhatsAppIcon } from "@/components/brand-icons"
-import { InstagramFeed } from "@/components/instagram-feed"
+import { SplitHeading } from "@/components/noir/split-heading"
+
+const field =
+  "min-h-[50px] rounded-md border border-border bg-card px-3.5 text-base text-foreground placeholder:text-foreground/40 focus:border-foreground focus:outline-none"
 
 export function Contact() {
   const { t } = useLanguage()
@@ -31,108 +32,59 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-secondary/40 py-20 md:py-28 scroll-mt-20">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="text-sm tracking-[0.2em] uppercase text-primary mb-3">{t.contact_label}</p>
-          <h2 className="font-serif text-4xl md:text-6xl text-foreground">{t.contact_title}</h2>
-          <p className="mt-4 text-foreground/60 leading-relaxed">{t.contact_desc}</p>
+    <section id="contact" className="scroll-mt-20 py-[clamp(80px,11vw,140px)]">
+      <div className="mx-auto grid max-w-[1320px] gap-[clamp(32px,6vw,96px)] px-[max(5vw,20px)] md:grid-cols-[1fr_1.1fr]">
+        <div>
+          <SplitHeading className="font-serif text-[clamp(40px,5.4vw,76px)] font-light leading-none tracking-[-0.025em] text-foreground">
+            {t.contact_title}
+          </SplitHeading>
+          <p className="mt-6 max-w-[420px] text-muted-foreground">{t.contact_desc}</p>
+          <ul className="mt-8 grid gap-2.5 text-[19px]">
+            <li>
+              <a href="mailto:info@filography.cz" className="underline-offset-4 hover:underline">
+                info@filography.cz
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/420604889980" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+                WhatsApp +420 604 889 980
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/filografka/" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+                Instagram @filografka
+              </a>
+            </li>
+          </ul>
         </div>
 
-        <ul className="mt-12 grid gap-4 md:grid-cols-3">
-          <li>
-            <a
-              href="mailto:info@filography.cz"
-              className="group flex h-full items-center gap-4 rounded-lg border border-border bg-background px-5 py-4 transition-colors hover:border-primary"
+        <form onSubmit={handleSubmit} className="grid content-start gap-4 sm:grid-cols-2">
+          <label className="grid gap-1.5 text-sm font-medium text-[#CFC9C0]">
+            {t.contact_name}
+            <input name="name" required autoComplete="name" className={field} />
+          </label>
+          <label className="grid gap-1.5 text-sm font-medium text-[#CFC9C0]">
+            {t.contact_email}
+            <input name="email" type="email" required autoComplete="email" className={field} />
+          </label>
+          <label className="grid gap-1.5 text-sm font-medium text-[#CFC9C0] sm:col-span-2">
+            {t.contact_message}
+            <textarea name="message" required rows={5} className={`${field} resize-y py-3`} />
+          </label>
+          <div className="sm:col-span-2">
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-7 font-medium text-primary-foreground transition-[transform,background-color] hover:-translate-y-px hover:bg-white disabled:opacity-60 sm:w-auto"
             >
-              <span className="flex shrink-0 items-center gap-2 text-primary">
-                <Mail className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <span className="flex min-w-0 flex-col text-left">
-                <span className="text-xs tracking-wide text-foreground/50">{t.contact_email_label}</span>
-                <span className="truncate text-foreground group-hover:text-primary transition-colors">
-                  info@filography.cz
-                </span>
-              </span>
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="https://wa.me/420604889980"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex h-full items-center gap-4 rounded-lg border border-border bg-background px-5 py-4 transition-colors hover:border-primary"
-            >
-              <span className="flex shrink-0 items-center gap-2">
-                <Phone className="h-6 w-6 text-primary" aria-hidden="true" />
-                <WhatsAppIcon className="h-6 w-6 text-white" />
-              </span>
-              <span className="flex min-w-0 flex-col text-left">
-                <span className="text-xs tracking-wide text-foreground/50">{t.contact_phone_label}</span>
-                <span className="truncate text-foreground group-hover:text-primary transition-colors">
-                  604 889 980
-                </span>
-              </span>
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="https://www.instagram.com/filografka/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex h-full items-center gap-4 rounded-lg border border-border bg-background px-5 py-4 transition-colors hover:border-primary"
-            >
-              <span className="flex shrink-0 items-center gap-2 text-primary">
-                <InstagramIcon className="h-6 w-6" />
-              </span>
-              <span className="flex min-w-0 flex-col text-left">
-                <span className="text-xs tracking-wide text-foreground/50">{t.contact_instagram_label}</span>
-                <span className="truncate text-foreground group-hover:text-primary transition-colors">
-                  @filografka
-                </span>
-              </span>
-            </a>
-          </li>
-        </ul>
-
-        <form onSubmit={handleSubmit} className="mt-12 max-w-2xl mx-auto flex flex-col gap-4 text-left">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <input
-              name="name"
-              required
-              placeholder={t.contact_name}
-              className="rounded-lg border border-border bg-background px-4 py-3 text-foreground placeholder:text-foreground/40 focus:border-primary focus:outline-none"
-            />
-            <input
-              name="email"
-              type="email"
-              required
-              placeholder={t.contact_email}
-              className="rounded-lg border border-border bg-background px-4 py-3 text-foreground placeholder:text-foreground/40 focus:border-primary focus:outline-none"
-            />
+              {status === "sending" ? t.contact_sending : t.contact_send}
+            </button>
+            <p role="status" aria-live="polite" className="mt-3 text-sm">
+              {status === "success" && <span className="text-foreground">{t.contact_success}</span>}
+              {status === "error" && <span className="text-destructive">{t.contact_error}</span>}
+            </p>
           </div>
-          <textarea
-            name="message"
-            required
-            rows={5}
-            placeholder={t.contact_message}
-            className="rounded-lg border border-border bg-background px-4 py-3 text-foreground placeholder:text-foreground/40 focus:border-primary focus:outline-none resize-none"
-          />
-          <button
-            type="submit"
-            disabled={status === "sending"}
-            className="self-start rounded-full bg-primary text-primary-foreground px-7 py-3 text-sm tracking-wide hover:opacity-90 transition-opacity disabled:opacity-60"
-          >
-            {status === "sending" ? t.contact_sending : t.contact_send}
-          </button>
-
-          {status === "success" && <p className="text-sm text-primary">{t.contact_success}</p>}
-          {status === "error" && <p className="text-sm text-destructive">{t.contact_error}</p>}
         </form>
-
-        <InstagramFeed />
       </div>
     </section>
   )

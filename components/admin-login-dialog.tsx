@@ -10,8 +10,21 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 
-export function AdminLoginDot() {
-  const [open, setOpen] = useState(false)
+type AdminLoginDotProps = {
+  /** Controlled mode: open the dialog from elsewhere (e.g. a hidden letter in the headline). */
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  /** When false, no visible "." trigger is rendered. */
+  withTrigger?: boolean
+}
+
+export function AdminLoginDot({ open: openProp, onOpenChange, withTrigger = true }: AdminLoginDotProps = {}) {
+  const [innerOpen, setInnerOpen] = useState(false)
+  const open = openProp ?? innerOpen
+  const setOpen = (next: boolean) => {
+    onOpenChange?.(next)
+    if (openProp === undefined) setInnerOpen(next)
+  }
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
@@ -50,6 +63,7 @@ export function AdminLoginDot() {
         }
       }}
     >
+      {withTrigger && (
       <DialogTrigger asChild>
         <button
           type="button"
@@ -59,6 +73,7 @@ export function AdminLoginDot() {
           .
         </button>
       </DialogTrigger>
+      )}
       <DialogContent className="max-w-sm border-border bg-card p-8 sm:rounded-xl">
         <form onSubmit={handleSubmit}>
           <DialogTitle className="font-serif italic text-3xl font-normal text-foreground text-center">

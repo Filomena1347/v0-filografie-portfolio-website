@@ -51,14 +51,14 @@ export function Navbar() {
       className={`absolute md:fixed top-0 inset-x-0 z-20 md:z-50 bg-transparent transition-colors duration-300 ${
         scrolled
           ? "md:bg-background/90 md:backdrop-blur-sm md:border-b md:border-border"
-          : "md:bg-background"
+          : "md:bg-transparent"
       }`}
     >
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 h-20">
         <a href="#top" className="flex flex-col leading-none">
           <span className="font-serif italic text-[26px] text-white md:text-2xl md:text-foreground">Filoména</span>
           <span className="hidden md:block mt-1 font-sans text-[11px] font-light tracking-wide text-muted-foreground">
-            content creator
+            photo &amp; video
           </span>
         </a>
 
@@ -67,7 +67,7 @@ export function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              className="text-sm tracking-wide text-foreground/70 hover:text-primary transition-colors"
+              className="text-[15px] text-foreground/80 hover:text-foreground transition-colors"
             >
               {l.label}
             </a>
@@ -80,14 +80,14 @@ export function Navbar() {
             aria-label="Toggle language"
             className="text-[13px] tracking-[0.05em] text-white md:text-xs md:tracking-widest md:text-foreground/60 hover:text-primary transition-colors"
           >
-            <span className={lang === "cs" ? "text-[#A78BFA] md:text-primary font-medium" : ""}>CZ</span>
+            <span className={lang === "cs" ? "text-white md:text-foreground font-medium" : ""}>CZ</span>
             <span className="mx-1 text-white md:text-foreground/30">/</span>
-            <span className={lang === "en" ? "text-[#A78BFA] md:text-primary font-medium" : ""}>EN</span>
+            <span className={lang === "en" ? "text-white md:text-foreground font-medium" : ""}>EN</span>
           </button>
 
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center rounded-full bg-primary text-primary-foreground text-sm px-5 py-2 hover:opacity-90 transition-opacity"
+            className="hidden sm:inline-flex min-h-10 items-center rounded-full bg-primary text-primary-foreground text-sm font-medium px-5 transition-[transform,background-color] hover:-translate-y-px hover:bg-white"
           >
             {t.nav_cta}
           </a>
@@ -147,7 +147,7 @@ export function Navbar() {
                   href={l.href}
                   onClick={() => setMenuOpen(false)}
                   style={{ transitionDelay: menuOpen ? `${150 + i * 90}ms` : "0ms" }}
-                  className={`font-serif text-[1.575rem] leading-none tracking-tight text-foreground transition-[opacity,transform,color] duration-700 ease-out hover:text-primary motion-reduce:transition-none ${
+                  className={`font-serif text-[1.575rem] leading-none tracking-tight text-foreground transition-[opacity,transform,color] duration-700 ease-out hover:text-foreground/70 motion-reduce:transition-none ${
                     menuOpen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
                   }`}
                 >

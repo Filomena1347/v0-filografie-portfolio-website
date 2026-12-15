@@ -1,16 +1,16 @@
 import { Navbar } from "@/components/navbar"
-import { Hero } from "@/components/hero"
-import { ThreePillars } from "@/components/three-pillars"
-import { Photography } from "@/components/photography"
-import { Video } from "@/components/video"
-import { Content } from "@/components/content"
+import { HeroStage, type HeroVideo } from "@/components/noir/hero-stage"
+import { WorkSection } from "@/components/noir/work-section"
+import { Moment } from "@/components/noir/moment"
+import { Services } from "@/components/noir/services"
 import { About } from "@/components/about"
 import { Contact } from "@/components/contact"
-import { Footer } from "@/components/footer"
 import { LiveRefresh } from "@/components/live-refresh"
+import { SmoothScroll } from "@/components/noir/smooth-scroll"
+import { CategoryMarquee } from "@/components/noir/category-marquee"
 import { sql, ensureSchema } from "@/lib/db"
 import { getHeroSlides } from "@/lib/hero-slides"
-import { CATEGORY_KEYS, groupGalleries } from "@/lib/media"
+import { CATEGORY_KEYS, groupGalleries, sortForDevice } from "@/lib/media"
 import type { CategoryKey, MediaItem, MediaSection } from "@/lib/media"
 
 async function getSection(section: MediaSection): Promise<MediaItem[]> {
@@ -46,23 +46,24 @@ export async function PortfolioHome() {
   }
   const galleries = groupGalleries([...gallery, ...photos, ...videos, ...content])
 
+  // Vertical videos from the Video gallery also play in the hero rotation (first two, in admin order).
+  const heroVideos: HeroVideo[] = sortForDevice(galleries.video ?? [], "desktop")
+    .filter((v) => v.type === "video" && v.url && !(v.width && v.height && v.width > v.height))
+    .slice(0, 2)
+    .map((v) => ({ id: `video-${v.id}`, src: v.url, poster: v.thumbnail_url }))
+
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-background">
       <Navbar />
-      <Hero covers={coverMap} galleries={galleries} slides={heroSlides} />
-      {/* Temporarily hidden — remove the "hidden" wrapper to restore */}
-      <div className="hidden" aria-hidden="true">
-        <ThreePillars />
-        <Photography items={photos} />
-        <Video items={videos} />
-        <Content items={content} />
-      </div>
+      <HeroStage slides={heroSlides} videos={heroVideos} />
+      <WorkSection galleries={galleries} />
+      <Moment />
+      <CategoryMarquee />
+      <Services covers={coverMap} />
       <About photo={about[0] ?? null} />
       <Contact />
-      <div className="hidden" aria-hidden="true">
-        <Footer />
-      </div>
       <LiveRefresh />
+      <SmoothScroll />
     </main>
   )
 }
