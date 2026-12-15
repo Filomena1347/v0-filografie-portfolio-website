@@ -120,7 +120,8 @@ html.lenis body {
   overflow: clip;
 }
 
-/* SplitText word masks: room for descenders (y, g, p) so they are not clipped */
+/* SplitText word masks. Hero (.split-word): room for descenders so g, y, p stay whole.
+   Section headings (.split-cut) keep the tight default mask, which crops descenders on purpose. */
 .split-word-mask {
   padding-bottom: 0.2em;
   margin-bottom: -0.2em;
