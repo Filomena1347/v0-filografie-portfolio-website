@@ -10,7 +10,7 @@ export function About({ photo }: { photo: MediaItem | null }) {
 
   return (
     <section id="about" className="scroll-mt-20 bg-secondary py-[clamp(80px,11vw,140px)]">
-      <div className="mx-auto grid max-w-[1320px] items-center gap-[clamp(32px,6vw,96px)] px-[max(5vw,20px)] md:grid-cols-[5fr_6fr]">
+      <div className="page-col grid items-center gap-[clamp(32px,6vw,96px)] md:grid-cols-[5fr_6fr]">
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-card">
           <CloudImage
             src={photo?.url || "/images/filomena.jpg"}

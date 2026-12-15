@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react"
 import { createPortal } from "react-dom"
 import { useLanguage } from "@/context/language-context"
-import { WhatsAppIcon } from "@/components/brand-icons"
 
 export function Navbar() {
   const { t, lang, toggle } = useLanguage()
@@ -42,9 +41,11 @@ export function Navbar() {
 
   const links = [
     { href: "#work", label: t.nav_work },
+    { href: "#services", label: lang === "cs" ? "Služby" : "Services" },
     { href: "#about", label: t.nav_about },
-    { href: "#contact", label: t.nav_contact },
   ]
+  // The phone menu also lists Contact, since the "Book a date" button is hidden there.
+  const mobileLinks = [...links, { href: "#contact", label: t.nav_contact }]
 
   return (
     <header
@@ -54,15 +55,13 @@ export function Navbar() {
           : "md:bg-transparent"
       }`}
     >
-      <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 h-20">
+      <nav className="page-col flex h-20 items-center justify-between gap-6">
         <a href="#top" className="flex flex-col leading-none">
           <span className="font-serif italic text-[26px] text-white md:text-2xl md:text-foreground">Filoména</span>
-          <span className="hidden md:block mt-1 font-sans text-[11px] font-light tracking-wide text-muted-foreground">
-            photo &amp; video
-          </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-10">
+        <div className="flex items-center gap-5 md:gap-8">
+        <div className="hidden md:flex items-center gap-8">
           {links.map((l) => (
             <a
               key={l.href}
@@ -73,8 +72,6 @@ export function Navbar() {
             </a>
           ))}
         </div>
-
-        <div className="flex items-center gap-5">
           <button
             onClick={toggle}
             aria-label="Toggle language"
@@ -92,16 +89,6 @@ export function Navbar() {
             {t.nav_cta}
           </a>
 
-          <a
-            href="https://wa.me/420604889980"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t.nav_whatsapp}
-            title={t.nav_whatsapp}
-            className="hidden md:inline-flex h-9 w-9 items-center justify-center text-white hover:scale-110 transition-transform"
-          >
-            <WhatsAppIcon className="h-5 w-5" />
-          </a>
 
           <button
             className="md:hidden flex flex-col gap-1.5"
@@ -141,7 +128,7 @@ export function Navbar() {
             </div>
 
             <nav aria-label="Menu" className="flex flex-1 flex-col items-center justify-center gap-6 px-6">
-              {links.map((l, i) => (
+              {mobileLinks.map((l, i) => (
                 <a
                   key={l.href}
                   href={l.href}

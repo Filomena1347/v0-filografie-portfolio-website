@@ -108,6 +108,12 @@
   color: #0a0a0a;
 }
 
+/* One centred column for the whole page: nav, hero and every section share the same left and right edge */
+.page-col {
+  width: min(980px, calc(100% - 2 * max(5vw, 20px)));
+  margin-inline: auto;
+}
+
 /* Lenis smooth scrolling: it does the easing, so the browser's own smooth scroll must be off */
 html.lenis,
 html.lenis body {

@@ -33,7 +33,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="scroll-mt-20 py-[clamp(80px,11vw,140px)]">
-      <div className="mx-auto grid max-w-[1320px] gap-[clamp(32px,6vw,96px)] px-[max(5vw,20px)] md:grid-cols-[1fr_1.1fr]">
+      <div className="page-col grid gap-[clamp(32px,6vw,96px)] md:grid-cols-[1fr_1.1fr]">
         <div>
           <SplitHeading className="font-serif text-[clamp(40px,5.4vw,76px)] font-light leading-none tracking-[-0.025em] text-foreground">
             {t.contact_title}

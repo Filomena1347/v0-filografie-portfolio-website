@@ -49,7 +49,7 @@ export function Moment() {
 
   return (
     <section aria-label={c.em} className="border-y border-[#2A2826] py-[clamp(100px,16vw,220px)]">
-      <div className="mx-auto max-w-[1320px] px-[max(5vw,20px)]">
+      <div className="page-col">
         <p
           ref={ref}
           key={lang}

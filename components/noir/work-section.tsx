@@ -99,7 +99,7 @@ export function WorkSection({ galleries }: { galleries: Partial<Record<CategoryK
 
   return (
     <section id="work" className="scroll-mt-20 py-[clamp(80px,11vw,140px)]">
-      <div className="mx-auto max-w-[1320px] px-[max(5vw,20px)]">
+      <div className="page-col">
         <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-8">
         <SplitHeading className="shrink-0 font-serif text-[clamp(40px,5.4vw,76px)] font-light leading-none tracking-[-0.025em] text-[#EFEBE4]">
           {TITLE[lang]}

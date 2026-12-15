@@ -173,7 +173,7 @@ export function HeroStage({ slides, videos }: { slides: HeroSlide[]; videos: Her
                     style={{ objectPosition: item.position }}
                     className={
                       isPortrait
-                        ? "absolute inset-y-0 right-0 h-full w-full object-cover md:right-[5vw] md:w-auto md:aspect-[4/5] md:max-w-[50vw]"
+                        ? "absolute inset-y-0 right-0 h-full w-full object-cover md:right-[max(5vw,calc((100%-980px)/2))] md:w-auto md:aspect-[4/5] md:max-w-[50vw]"
                         : "absolute inset-0 h-full w-full object-cover"
                     }
                   />
@@ -205,7 +205,7 @@ export function HeroStage({ slides, videos }: { slides: HeroSlide[]; videos: Her
                     className={
                       isPortrait === false
                         ? "absolute inset-0 h-full w-full object-cover"
-                        : "absolute inset-y-0 right-0 h-full w-full object-cover md:right-[5vw] md:w-auto md:aspect-[9/16] md:max-w-[50vw]"
+                        : "absolute inset-y-0 right-0 h-full w-full object-cover md:right-[max(5vw,calc((100%-980px)/2))] md:w-auto md:aspect-[9/16] md:max-w-[50vw]"
                     }
                   />
                 </>
@@ -219,7 +219,7 @@ export function HeroStage({ slides, videos }: { slides: HeroSlide[]; videos: Her
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.8)_0%,rgba(0,0,0,.25)_48%,rgba(0,0,0,.4)_100%)]"
       />
 
-      <div className="hero-copy relative z-10 mx-auto flex w-full max-w-[1320px] flex-col items-start gap-6 px-[max(5vw,20px)] pb-8 pt-32">
+      <div className="hero-copy page-col relative z-10 flex flex-col items-start gap-6 pb-8 pt-32">
         <SplitHeading
           as="h1"
           trigger="load"

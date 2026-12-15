@@ -67,7 +67,7 @@ export function Services({ covers }: { covers: Partial<Record<CategoryKey, strin
 
   return (
     <section ref={ref} id="services" className="scroll-mt-20 py-[clamp(80px,11vw,140px)]">
-      <div className="mx-auto max-w-[1320px] px-[max(5vw,20px)]">
+      <div className="page-col">
         <SplitHeading className="mb-10 font-serif text-[clamp(40px,5.4vw,76px)] font-light leading-none tracking-[-0.025em] text-[#EFEBE4]">
           {c.title}
         </SplitHeading>
