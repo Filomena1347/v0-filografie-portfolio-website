@@ -1,22 +1,23 @@
 import type { Metadata } from 'next'
-import { Fraunces, Inter } from 'next/font/google'
+import { Fraunces, Inter_Tight } from 'next/font/google'
 import { LanguageProvider } from '@/context/language-context'
 import { AnalyticsOnInteraction } from '@/components/analytics-on-interaction'
 import { LegalFooter } from '@/components/legal-footer'
 import '../globals.css'
 
+// Variable font: every weight from 100 to 900 plus optical sizing, so the light 300 headings render as designed.
 const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  subsets: ['latin', 'latin-ext'],
   style: ['normal', 'italic'],
+  axes: ['opsz'],
   variable: '--font-fraunces',
   display: 'swap',
 })
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = Inter_Tight({
+  subsets: ['latin', 'latin-ext'],
   weight: ['300', '400', '500', '600'],
-  variable: '--font-inter',
+  variable: '--font-inter-tight',
   display: 'swap',
 })
 
