@@ -223,7 +223,7 @@ export function HeroStage({ slides, videos }: { slides: HeroSlide[]; videos: Her
         <SplitHeading
           as="h1"
           trigger="load"
-          className="max-w-[14ch] font-serif text-[clamp(40px,5.2vw,80px)] font-light leading-[1.02] tracking-[-0.025em] text-balance text-[#EFEBE4]"
+          className="max-w-[12ch] font-serif text-[clamp(46px,7.2vw,112px)] font-light leading-[0.98] tracking-[-0.025em] text-balance text-[#EFEBE4]"
           onClick={lang === "en" ? openAdminFromLetter : undefined}
           trailing={
             lang === "en" ? (
