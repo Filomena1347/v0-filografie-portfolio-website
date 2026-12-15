@@ -223,7 +223,7 @@ export function HeroStage({ slides, videos }: { slides: HeroSlide[]; videos: Her
         <SplitHeading
           as="h1"
           trigger="load"
-          className="max-w-[12ch] font-serif text-[clamp(46px,7.2vw,112px)] font-light leading-[0.98] tracking-[-0.025em] text-balance text-[#EFEBE4]"
+          className="max-w-[14ch] font-serif text-[clamp(40px,5.2vw,80px)] font-light leading-[1.02] tracking-[-0.025em] text-balance text-[#EFEBE4]"
           onClick={lang === "en" ? openAdminFromLetter : undefined}
           trailing={
             lang === "en" ? (
@@ -268,7 +268,7 @@ export function HeroStage({ slides, videos }: { slides: HeroSlide[]; videos: Her
                   onClick={() => go(i)}
                   aria-label={c.slide(i + 1, count)}
                   aria-current={i === index}
-                  className="relative h-11 w-8"
+                  className="relative h-11 w-8 outline-none focus-visible:ring-1 focus-visible:ring-[#EFEBE4]/70"
                 >
                   <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-[#EFEBE4]/30" />
                   <span
@@ -281,7 +281,7 @@ export function HeroStage({ slides, videos }: { slides: HeroSlide[]; videos: Her
                 type="button"
                 onClick={() => setPaused((p) => !p)}
                 aria-label={paused ? c.play : c.pause}
-                className="ml-2 grid size-11 place-items-center rounded-full border border-[#EFEBE4]/40 text-[#EFEBE4] transition-colors hover:border-[#EFEBE4]"
+                className="ml-2 grid size-11 place-items-center rounded-full border border-[#EFEBE4]/40 outline-none focus-visible:ring-1 focus-visible:ring-[#EFEBE4]/70 text-[#EFEBE4] transition-colors hover:border-[#EFEBE4]"
               >
                 {paused ? <Play className="ml-0.5 size-4 fill-current" /> : <Pause className="size-4 fill-current" />}
               </button>

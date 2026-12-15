@@ -52,11 +52,11 @@ function FilterArrow() {
     <div
       ref={ref}
       aria-hidden="true"
-      className={`filter-arrow mx-2 hidden h-16 max-w-[220px] flex-[1_1_120px] self-center text-foreground lg:block ${drawn ? "is-drawn" : ""}`}
+      className={`filter-arrow hidden h-[92px] w-[150px] shrink-0 translate-y-10 text-foreground md:block ${drawn ? "is-drawn" : ""}`}
     >
-      <svg viewBox="0 0 220 64" className="h-full w-full overflow-visible">
-        <path pathLength={1} d="M4 44 C 40 8, 92 6, 120 30 S 178 56, 208 30" />
-        <path className="tip" pathLength={1} d="M192 22 L 209 29 L 197 44" />
+      <svg viewBox="0 0 150 92" className="h-full w-full overflow-visible">
+        <path pathLength={1} d="M8 18 C 60 -2, 138 10, 126 46 C 118 72, 76 86, 40 84" />
+        <path className="tip" pathLength={1} d="M54 73 L 38 84 L 55 92" />
       </svg>
     </div>
   )
@@ -99,12 +99,14 @@ export function WorkSection({ galleries }: { galleries: Partial<Record<CategoryK
 
   return (
     <section id="work" className="scroll-mt-20 py-[clamp(80px,11vw,140px)]">
-      <div className="mx-auto mb-10 flex max-w-[1320px] flex-wrap items-end justify-between gap-6 px-[max(5vw,20px)]">
+      <div className="mx-auto mb-10 max-w-[1320px] px-[max(5vw,20px)]">
+        <div className="flex items-end gap-4">
         <SplitHeading className="font-serif text-[clamp(40px,5.4vw,76px)] font-light leading-none tracking-[-0.025em] text-[#EFEBE4]">
           {TITLE[lang]}
         </SplitHeading>
         <FilterArrow />
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label={TITLE[lang]}>
+        </div>
+        <div className="mt-8 flex flex-wrap gap-1.5" role="group" aria-label={TITLE[lang]}>
           {filters.map((f) => (
             <button
               key={f.key}
