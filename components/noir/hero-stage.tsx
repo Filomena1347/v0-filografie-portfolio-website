@@ -220,9 +220,14 @@ export function HeroStage({ slides, videos = [] }: { slides: HeroSlide[]; videos
           )
         })}
       </div>
+      {/* Shade under the headline so it reads on bright photos: from the bottom everywhere, and from the left on wider screens. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.8)_0%,rgba(0,0,0,.25)_48%,rgba(0,0,0,.4)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.88)_0%,rgba(0,0,0,.45)_50%,rgba(0,0,0,.45)_100%)] md:bg-[linear-gradient(0deg,rgba(0,0,0,.8)_0%,rgba(0,0,0,.25)_48%,rgba(0,0,0,.4)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden md:block bg-[linear-gradient(90deg,rgba(0,0,0,.72)_0%,rgba(0,0,0,.5)_35%,rgba(0,0,0,.18)_62%,rgba(0,0,0,0)_80%)]"
       />
 
       <div className="hero-copy page-col relative z-10 flex flex-col items-start gap-6 pb-8 pt-32">
