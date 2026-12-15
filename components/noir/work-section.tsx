@@ -55,8 +55,9 @@ function FilterArrow() {
       className={`filter-arrow hidden h-[96px] w-[clamp(150px,16vw,230px)] shrink-0 translate-y-8 text-foreground md:block ${drawn ? "is-drawn" : ""}`}
     >
       <svg viewBox="0 0 230 96" className="h-full w-full overflow-visible">
-        <path pathLength={1} d="M4 40 C 40 4, 92 4, 120 28 S 196 50, 212 88" />
-        <path className="tip" pathLength={1} d="M198 78 L 212 90 L 220 73" />
+        {/* A light hand-drawn flourish: an arc, one small loop, then a smooth fall onto the filters. */}
+        <path pathLength={1} d="M6 50 C 40 10, 100 6, 120 34 C 132 52, 108 62, 102 48 C 94 30, 140 22, 172 40 C 196 54, 208 70, 212 86" />
+        <path className="tip" pathLength={1} d="M203.7 77.4 L 212 86 L 215.3 74.5" />
       </svg>
     </div>
   )
