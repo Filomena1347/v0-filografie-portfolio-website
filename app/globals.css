@@ -126,11 +126,17 @@ html.lenis body {
   overflow: clip;
 }
 
-/* SplitText word masks. Hero (.split-word): room for descenders so g, y, p stay whole.
-   Section headings (.split-cut) keep the tight default mask, which crops descenders on purpose. */
-.split-word-mask {
-  padding-bottom: 0.2em;
-  margin-bottom: -0.2em;
+/* Headings are set word by word in tight masks: the line box crops the descenders of g, y, p on purpose.
+   A little room above keeps tall letters (P, h, k) whole. */
+.sh-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-top: 0.12em;
+  margin-top: -0.12em;
+}
+.sh-word {
+  display: inline-block;
 }
 
 /* Hand-drawn arrow next to the category filters: draws once, nudges three times */
@@ -156,7 +162,7 @@ html.lenis body {
 }
 @keyframes arrow-nudge {
   0%, 100% { transform: translateX(0); }
-  50% { transform: translate(-4px, 6px); }
+  50% { transform: translate(3px, 5px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .filter-arrow path { stroke-dashoffset: 0; }

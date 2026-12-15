@@ -75,7 +75,7 @@ export function Navbar() {
           <button
             onClick={toggle}
             aria-label="Toggle language"
-            className="text-[13px] tracking-[0.05em] text-white md:text-xs md:tracking-widest md:text-foreground/60 hover:text-primary transition-colors"
+            className="min-h-11 rounded-sm text-[13px] tracking-[0.05em] text-white outline-none transition-colors hover:text-primary focus-visible:ring-1 focus-visible:ring-foreground/60 md:text-xs md:tracking-widest md:text-foreground/60"
           >
             <span className={lang === "cs" ? "text-white md:text-foreground font-medium" : ""}>CZ</span>
             <span className="mx-1 text-white md:text-foreground/30">/</span>

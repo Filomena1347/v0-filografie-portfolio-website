@@ -52,11 +52,11 @@ function FilterArrow() {
     <div
       ref={ref}
       aria-hidden="true"
-      className={`filter-arrow hidden h-16 w-[clamp(120px,14vw,220px)] shrink-0 text-foreground lg:block ${drawn ? "is-drawn" : ""}`}
+      className={`filter-arrow hidden h-[96px] w-[clamp(150px,16vw,230px)] shrink-0 translate-y-8 text-foreground md:block ${drawn ? "is-drawn" : ""}`}
     >
-      <svg viewBox="0 0 220 64" className="h-full w-full overflow-visible">
-        <path pathLength={1} d="M4 44 C 40 8, 92 6, 120 30 S 178 56, 208 30" />
-        <path className="tip" pathLength={1} d="M192 22 L 209 29 L 197 44" />
+      <svg viewBox="0 0 230 96" className="h-full w-full overflow-visible">
+        <path pathLength={1} d="M4 40 C 40 4, 92 4, 120 28 S 196 50, 212 88" />
+        <path className="tip" pathLength={1} d="M198 78 L 212 90 L 220 73" />
       </svg>
     </div>
   )
@@ -100,12 +100,13 @@ export function WorkSection({ galleries }: { galleries: Partial<Record<CategoryK
   return (
     <section id="work" className="scroll-mt-20 py-[clamp(80px,11vw,140px)]">
       <div className="page-col">
-        <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-8">
+        <div className="mb-10 flex items-end gap-6">
         <SplitHeading className="shrink-0 font-serif text-[clamp(40px,5.4vw,76px)] font-light leading-none tracking-[-0.025em] text-[#EFEBE4]">
           {TITLE[lang]}
         </SplitHeading>
         <FilterArrow />
-        <div className="flex flex-1 flex-wrap gap-1.5" role="group" aria-label={TITLE[lang]}>
+        </div>
+        <div className="mb-10 flex flex-wrap gap-1.5 md:justify-end" role="group" aria-label={TITLE[lang]}>
           {filters.map((f) => (
             <button
               key={f.key}
@@ -123,7 +124,6 @@ export function WorkSection({ galleries }: { galleries: Partial<Record<CategoryK
             </button>
           ))}
         </div>
-      </div>
       <div id="work-gallery" aria-live="polite" className="w-full">
         <InlineGallery
           items={items}
