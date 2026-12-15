@@ -5,6 +5,7 @@ import { AutoplayVideo } from "@/components/autoplay-video"
 import { CloudImage } from "@/components/cloud-image"
 import { JustifiedGrid, useItemRatios } from "@/components/justified-grid"
 import type { MediaItem } from "@/lib/media"
+import { CATEGORY_LABELS, type CategoryKey } from "@/lib/media"
 
 const GALLERY_SIZES = "(max-width: 1024px) 50vw, 33vw"
 // A wide tile spans two of the five desktop columns.
@@ -44,7 +45,7 @@ function GalleryImage({
       <CloudImage
         ref={imgRef}
         src={item.url || "/placeholder.svg"}
-        alt={item.title ?? ""}
+        alt={galleryAlt(item)}
         fill
         sizes={GALLERY_SIZES}
         onLoad={(e) => {
@@ -61,6 +62,13 @@ function GalleryImage({
 }
 
 // Photos touch each other like on the reference collage. Raise this to add a gap (in px).
+/** Alt text for search engines and screen readers: the owner's title, else the category in words. */
+export function galleryAlt(item: MediaItem) {
+  if (item.title) return item.title
+  const label = CATEGORY_LABELS[item.category as CategoryKey]
+  return label ? `${label} – fotografie Filoména` : "Fotografie Filoména"
+}
+
 export const MASONRY_GAP = 14
 
 function columnCountFor(viewportWidth: number) {
@@ -155,7 +163,7 @@ function MasonryImage({ item, wide }: { item: MediaItem; wide: boolean }) {
     <CloudImage
       ref={imgRef}
       src={item.url || "/placeholder.svg"}
-      alt={item.title ?? ""}
+      alt={galleryAlt(item)}
       fill
       sizes={wide ? WIDE_GALLERY_SIZES : GALLERY_SIZES}
       onLoad={() => setLoaded(true)}

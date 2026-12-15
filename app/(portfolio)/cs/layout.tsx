@@ -1,37 +1,31 @@
 import type { Metadata } from 'next'
 import { LanguageProvider } from '@/context/language-context'
+import { HOME_SEO, OG_IMAGE, SITE_URL } from '@/lib/seo'
 
-const siteUrl = 'https://filography.com'
-const ogImage = {
-  url: 'https://filography.com/og-image.jpg',
-  width: 750,
-  height: 750,
-  alt: 'Filoména',
-}
+const seo = HOME_SEO.cs
 
 export const metadata: Metadata = {
-  title: { absolute: 'Filografie | Filoména — Vizuální vyprávění příběhů' },
-  description:
-    'Filoména — event a gastro fotografie, video reels a brandový obsah, správa sociálních sítí a UGC. Vizuální vyprávění příběhů.',
+  title: { absolute: seo.title },
+  description: seo.description,
   alternates: {
     canonical: '/cs',
-    languages: { en: '/', cs: '/cs' },
+    languages: { en: '/', cs: '/cs', 'x-default': '/' },
   },
   openGraph: {
     type: 'website',
     locale: 'cs_CZ',
     alternateLocale: 'en_US',
-    title: 'Filoména | Fotografka & Content Creator',
-    description: 'Fotografka, kameramanka a content creator 📸🎬',
-    url: `${siteUrl}/cs`,
+    title: seo.ogTitle,
+    description: seo.description,
+    url: `${SITE_URL}/cs`,
     siteName: 'Filografie',
-    images: [ogImage],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Filoména | Fotografka & Content Creator',
-    description: 'Fotografka, kameramanka a content creator 📸🎬',
-    images: [ogImage.url],
+    title: seo.ogTitle,
+    description: seo.description,
+    images: [OG_IMAGE.url],
   },
 }
 

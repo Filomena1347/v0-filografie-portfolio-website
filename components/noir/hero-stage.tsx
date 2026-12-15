@@ -25,7 +25,7 @@ const VIDEO_MS = 9000
 const COPY = {
   en: {
     title: "Photographer & videographer",
-    sub: "Events, food, weddings and reels for brands. I shoot reportage style and send an edited selection for social media the same day.",
+    sub: "Event photography and video for conferences, trade fairs and corporate events across the Czech Republic and Europe. Weddings too. Edited photos for social media the same day.",
     book: "Book a date",
     work: "See the work",
     fact: "Now booking 2027 · Available across Europe",
@@ -35,7 +35,7 @@ const COPY = {
   },
   cs: {
     title: "Fotografka a kameramanka",
-    sub: "Eventy, gastro, svatby a reels pro značky. Fotím reportážně a výběr upravených fotek pro sociální sítě posílám ještě ten den.",
+    sub: "Focení a natáčení konferencí, veletrhů a firemních akcí po celé ČR i v Evropě. Fotím i svatby. Upravené fotky pro sociální sítě posílám ještě ten den.",
     book: "Poptat termín",
     work: "Prohlédnout portfolio",
     fact: "Volné termíny na rok 2027 · Fotím po celé Evropě",

@@ -4,6 +4,7 @@ import { LanguageProvider } from '@/context/language-context'
 import { AnalyticsOnInteraction } from '@/components/analytics-on-interaction'
 import { LegalFooter } from '@/components/legal-footer'
 import '../globals.css'
+import { HOME_SEO, OG_IMAGE, SITE_URL } from '@/lib/seo'
 
 // Variable font: every weight from 100 to 900 plus optical sizing, so the light 300 headings render as designed.
 const fraunces = Fraunces({
@@ -21,56 +22,50 @@ const inter = Inter_Tight({
   display: 'swap',
 })
 
-const siteUrl = 'https://filography.com'
-const ogImage = {
-  url: 'https://filography.com/og-image.jpg',
-  width: 750,
-  height: 750,
-  alt: 'Filoména',
-}
+const seo = HOME_SEO.en
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Filografie | Filoména — Visual storytelling',
-    template: '%s | Filografie',
+    default: seo.title,
+    template: '%s',
   },
-  description:
-    'Filoména — event and food photography, video reels and branded content, social media management and UGC. Visual storytelling.',
+  description: seo.description,
   keywords: [
-    'photography',
-    'event photography',
-    'food photography',
-    'video',
-    'reels',
-    'UGC',
-    'social media',
+    'event photographer Prague',
+    'event photographer Europe',
+    'conference photographer',
+    'trade fair photographer',
+    'corporate event photography',
+    'event videographer',
+    'wedding photographer Prague',
+    'eventový fotograf',
     'Filoména',
     'Filografie',
   ],
-  authors: [{ name: 'Filoména' }],
+  authors: [{ name: 'Filoména Veronika Mrštná' }],
+  creator: 'Filoména Veronika Mrštná',
   alternates: {
     canonical: '/',
-    languages: { en: '/', cs: '/cs' },
+    languages: { en: '/', cs: '/cs', 'x-default': '/' },
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     alternateLocale: 'cs_CZ',
-    title: 'Filoména | Photographer & Content Creator',
-    description: 'Photographer, videographer and content creator 📸🎬',
-    url: siteUrl,
+    title: seo.ogTitle,
+    description: seo.description,
+    url: SITE_URL,
     siteName: 'Filografie',
-    images: [ogImage],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Filoména | Photographer & Content Creator',
-    description: 'Photographer, videographer and content creator 📸🎬',
-    images: [ogImage.url],
+    title: seo.ogTitle,
+    description: seo.description,
+    images: [OG_IMAGE.url],
   },
-  robots: { index: true, follow: true },
-  generator: 'v0.app',
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
 }
 
 export default function RootLayout({

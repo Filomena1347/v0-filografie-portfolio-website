@@ -6,6 +6,7 @@ import { Services } from "@/components/noir/services"
 import { About } from "@/components/about"
 import { Contact } from "@/components/contact"
 import { LiveRefresh } from "@/components/live-refresh"
+import { businessJsonLd } from "@/lib/seo"
 import { SmoothScroll } from "@/components/noir/smooth-scroll"
 import { CategoryMarquee } from "@/components/noir/category-marquee"
 import { sql, ensureSchema } from "@/lib/db"
@@ -28,7 +29,7 @@ async function getSection(section: MediaSection): Promise<MediaItem[]> {
   }
 }
 
-export async function PortfolioHome() {
+export async function PortfolioHome({ lang = "en" }: { lang?: "en" | "cs" }) {
   const [photos, videos, content, about, covers, gallery, heroSlides] = await Promise.all([
     getSection("photography"),
     getSection("video"),
@@ -48,6 +49,11 @@ export async function PortfolioHome() {
 
   return (
     <main className="min-h-screen bg-background">
+      <script
+        type="application/ld+json"
+        // Structured data for Google and AI search (business, person, website).
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd(lang)).replace(/</g, "\\u003c") }}
+      />
       <Navbar />
       <HeroStage slides={heroSlides} />
       <WorkSection galleries={galleries} />
