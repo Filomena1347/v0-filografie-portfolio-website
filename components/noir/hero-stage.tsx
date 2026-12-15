@@ -235,7 +235,7 @@ export function HeroStage({ slides, videos }: { slides: HeroSlide[]; videos: Her
         >
           {lang === "en" ? (
             <>
-              Photographe<span data-admin-letter="">r</span> &amp; videographer
+              Photographe<span data-admin-letter="">r</span>{" "}&amp; videographer
             </>
           ) : (
             c.title
