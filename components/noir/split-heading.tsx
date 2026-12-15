@@ -36,9 +36,8 @@ export function SplitHeading({ as: Tag = "h2", children, className, trigger = "s
         const split = SplitText.create(el, {
           type: "words",
           mask: "words",
-          // Section headings keep the tight mask that crops descenders (g, y, p) — a deliberate look.
-          // The hero headline gets room below so its letters stay whole.
-          wordsClass: trigger === "load" ? "split-word" : "split-cut",
+          // Every heading keeps the tight mask that crops descenders (g, y, p): a deliberate look.
+          wordsClass: "split-cut",
           autoSplit: true,
           onSplit: (self) =>
             gsap.from(self.words, {
