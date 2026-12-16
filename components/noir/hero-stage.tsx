@@ -134,8 +134,11 @@ export function HeroStage({ slides, videos = [] }: { slides: HeroSlide[]; videos
       const v = videoRefs.current[item.id]
       if (!v) return
       if (i === index && !paused) {
+        // Browsers only autoplay muted video; set the property, not just the attribute.
+        v.muted = true
         v.currentTime = 0
-        v.play().catch(() => {})
+        const p = v.play()
+        if (p) p.catch(() => v.addEventListener("canplay", () => v.play().catch(() => {}), { once: true }))
       } else v.pause()
     })
   }, [index, paused, items])
@@ -185,17 +188,13 @@ export function HeroStage({ slides, videos = [] }: { slides: HeroSlide[]; videos
                 </>
               ) : (
                 <>
-                  <video
-                    src={item.src}
-                    poster={item.poster ?? undefined}
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    aria-hidden="true"
-                    tabIndex={-1}
-                    className="absolute inset-[-48px] h-[calc(100%+96px)] w-[calc(100%+96px)] object-cover blur-[36px] brightness-[.45]"
-                  />
+                  {item.poster && (
+                    <img
+                      src={item.poster}
+                      alt=""
+                      className="absolute inset-[-48px] h-[calc(100%+96px)] w-[calc(100%+96px)] object-cover blur-[36px] brightness-[.45]"
+                    />
+                  )}
                   <video
                     ref={(el) => {
                       videoRefs.current[item.id] = el

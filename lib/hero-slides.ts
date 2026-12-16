@@ -42,9 +42,20 @@ export function ensureHeroSchema() {
 }
 
 export function heroSlideSrc(publicId: string, imageUrl: string, kind: string | null = "image") {
-  if (kind === "video") return imageUrl
+  if (kind === "video") return heroVideoSrc(publicId, imageUrl)
   if (!CLOUD_NAME || !publicId) return imageUrl
   return `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/f_auto,q_auto,w_800/${publicId}`
+}
+
+/**
+ * Hero videos are re-encoded by Cloudinary to H.264 MP4, 1080 px wide. The originals are often
+ * iPhone .mov files (HEVC), which Chrome, Firefox and most Android phones cannot play.
+ */
+export function heroVideoSrc(publicId: string, originalUrl: string) {
+  const t = "f_mp4,vc_h264,q_auto,w_1080"
+  if (CLOUD_NAME && publicId) return `https://res.cloudinary.com/${CLOUD_NAME}/video/upload/${t}/${publicId}.mp4`
+  const m = originalUrl.match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/video\/upload\/)(?:v\d+\/)?(.+?)(\.[a-z0-9]+)?$/i)
+  return m ? `${m[1]}${t}/${m[2]}.mp4` : originalUrl
 }
 
 /** A still frame for a Cloudinary video, used when the gallery item has no stored thumbnail. */
