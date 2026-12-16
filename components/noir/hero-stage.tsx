@@ -53,7 +53,9 @@ function srcSet(src: string) {
  * Full-screen hero whose photos and videos change in turn. Landscape media fill the screen;
  * portrait media stay whole, set over a blurred, enlarged copy of themselves (full width on phones).
  */
-export function HeroStage({ slides, videos = [] }: { slides: HeroSlide[]; videos?: HeroVideo[] }) {
+const NO_VIDEOS: HeroVideo[] = []
+
+export function HeroStage({ slides, videos = NO_VIDEOS }: { slides: HeroSlide[]; videos?: HeroVideo[] }) {
   const { lang } = useLanguage()
   const c = COPY[lang]
 
@@ -127,7 +129,9 @@ export function HeroStage({ slides, videos = [] }: { slides: HeroSlide[]; videos
     return () => cancelAnimationFrame(frame)
   }, [index, paused, count, items])
 
-  // Only the visible video plays.
+  // Only the visible video plays. It restarts from the beginning only when its slide comes in,
+  // never on the re-renders that the progress bar causes.
+  const lastStarted = useRef<number | null>(null)
   useEffect(() => {
     items.forEach((item, i) => {
       if (item.kind !== "video") return
@@ -136,11 +140,17 @@ export function HeroStage({ slides, videos = [] }: { slides: HeroSlide[]; videos
       if (i === index && !paused) {
         // Browsers only autoplay muted video; set the property, not just the attribute.
         v.muted = true
-        v.currentTime = 0
-        const p = v.play()
-        if (p) p.catch(() => v.addEventListener("canplay", () => v.play().catch(() => {}), { once: true }))
-      } else v.pause()
+        if (lastStarted.current !== index) {
+          v.currentTime = 0
+          lastStarted.current = index
+        }
+        if (v.paused) {
+          const p = v.play()
+          if (p) p.catch(() => v.addEventListener("canplay", () => v.play().catch(() => {}), { once: true }))
+        }
+      } else if (!v.paused) v.pause()
     })
+    if (items[index]?.kind !== "video") lastStarted.current = null
   }, [index, paused, items])
 
   const go = (i: number) => {
