@@ -2,7 +2,6 @@ import { Navbar } from "@/components/navbar"
 import { HeroStage } from "@/components/noir/hero-stage"
 import { WorkSection } from "@/components/noir/work-section"
 import { Moment } from "@/components/noir/moment"
-import { Services } from "@/components/noir/services"
 import { About } from "@/components/about"
 import { Contact } from "@/components/contact"
 import { LiveRefresh } from "@/components/live-refresh"
@@ -11,8 +10,8 @@ import { SmoothScroll } from "@/components/noir/smooth-scroll"
 import { CategoryMarquee } from "@/components/noir/category-marquee"
 import { sql, ensureSchema } from "@/lib/db"
 import { getHeroSlides } from "@/lib/hero-slides"
-import { CATEGORY_KEYS, groupGalleries } from "@/lib/media"
-import type { CategoryKey, MediaItem, MediaSection } from "@/lib/media"
+import { groupGalleries } from "@/lib/media"
+import type { MediaItem, MediaSection } from "@/lib/media"
 
 async function getSection(section: MediaSection): Promise<MediaItem[]> {
   try {
@@ -30,21 +29,15 @@ async function getSection(section: MediaSection): Promise<MediaItem[]> {
 }
 
 export async function PortfolioHome({ lang = "en" }: { lang?: "en" | "cs" }) {
-  const [photos, videos, content, about, covers, gallery, heroSlides] = await Promise.all([
+  const [photos, videos, content, about, gallery, heroSlides] = await Promise.all([
     getSection("photography"),
     getSection("video"),
     getSection("content"),
     getSection("about"),
-    getSection("cover"),
     getSection("gallery"),
     getHeroSlides(),
   ])
 
-  const coverMap: Partial<Record<CategoryKey, string>> = {}
-  for (const c of covers) {
-    const key = c.category as CategoryKey
-    if (CATEGORY_KEYS.includes(key) && !coverMap[key]) coverMap[key] = c.url
-  }
   const galleries = groupGalleries([...gallery, ...photos, ...videos, ...content])
 
   return (
@@ -59,7 +52,6 @@ export async function PortfolioHome({ lang = "en" }: { lang?: "en" | "cs" }) {
       <WorkSection galleries={galleries} />
       <Moment />
       <CategoryMarquee />
-      <Services covers={coverMap} />
       <About photo={about[0] ?? null} />
       <Contact />
       <LiveRefresh />

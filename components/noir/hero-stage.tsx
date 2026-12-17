@@ -25,7 +25,7 @@ const VIDEO_MS = 9000
 const COPY = {
   en: {
     title: "Photographer & videographer",
-    sub: "Event photography and video for conferences, trade fairs and corporate events across the Czech Republic and Europe. Weddings too. Edited photos for social media the same day.",
+    sub: "Your event, photographed and filmed, edited the same day, ready for your social media before the guests have gone home. Conferences, trade fairs, corporate events and weddings across Europe.",
     book: "Book a date",
     work: "See the work",
     fact: "Now booking 2027 · Available across Europe",
@@ -35,7 +35,7 @@ const COPY = {
   },
   cs: {
     title: "Fotografka a kameramanka",
-    sub: "Focení a natáčení konferencí, veletrhů a firemních akcí po celé ČR i v Evropě. Fotím i svatby. Upravené fotky pro sociální sítě posílám ještě ten den.",
+    sub: "Vaše akce nafocená a natočená, upravená ještě ten den a připravená na sociální sítě dřív, než se hosté rozejdou. Konference, veletrhy, firemní akce i svatby po celé Evropě.",
     book: "Poptat termín",
     work: "Prohlédnout portfolio",
     fact: "Volné termíny na rok 2027 · Fotím po celé Evropě",

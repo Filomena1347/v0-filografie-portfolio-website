@@ -41,7 +41,6 @@ export function Navbar() {
 
   const links = [
     { href: "#work", label: t.nav_work },
-    { href: "#services", label: lang === "cs" ? "Služby" : "Services" },
     { href: "#about", label: t.nav_about },
   ]
   // The phone menu also lists Contact, since the "Book a date" button is hidden there.
