@@ -21,12 +21,12 @@ function isFormatQualityWidthOnly(segment: string) {
  * Non-Cloudinary URLs are returned untouched. An existing f/q/w-only transformation is replaced;
  * any other one (a crop, for example) is kept and the optimization is applied after it.
  */
-export function cloudinaryImageUrl(url: string, width: number) {
+export function cloudinaryImageUrl(url: string, width: number, quality = "auto") {
   const match = IMAGE_UPLOAD.exec(url)
   if (!match) return url
 
   const [, base, rest] = match
-  const optimize = `f_auto,q_auto,w_${Math.round(width)}`
+  const optimize = `f_auto,q_${quality},w_${Math.round(width)}`
   const [first] = rest.split("/")
 
   if (!isTransformation(first)) return `${base}${optimize}/${rest}`

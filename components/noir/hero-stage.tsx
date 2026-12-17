@@ -46,7 +46,7 @@ const COPY = {
 } as const
 
 function srcSet(src: string) {
-  return [800, 1200, 1920].map((w) => `${cloudinaryImageUrl(src, w)} ${w}w`).join(", ")
+  return [800, 1280, 1920, 2560].map((w) => `${cloudinaryImageUrl(src, w, "auto:best")} ${w}w`).join(", ")
 }
 
 /**
@@ -181,7 +181,7 @@ export function HeroStage({ slides, videos = NO_VIDEOS }: { slides: HeroSlide[];
                     />
                   )}
                   <img
-                    src={cloudinaryImageUrl(item.src, 1200)}
+                    src={cloudinaryImageUrl(item.src, 1920, "auto:best")}
                     srcSet={srcSet(item.src)}
                     sizes={isPortrait ? "(min-width: 768px) 40vw, 100vw" : "100vw"}
                     alt={item.alt}
